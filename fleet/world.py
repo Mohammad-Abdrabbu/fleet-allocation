@@ -41,6 +41,15 @@ class Robot:
         """True if there is no current task and nothing queued."""
         return self.task is None and not self.queue
 
+    def end_pos(self) -> Cell:
+        """Where this robot will be once everything it has is done:
+        the last queued task's drop; else the current task's drop; else where it stands."""
+        if self.queue:
+            return self.queue[-1].drop
+        elif self.task:
+            return self.task.drop
+        else:
+            return self.pos
 
 
 def random_tasks(grid: Grid, n: int, seed: int) -> list[Task]:
