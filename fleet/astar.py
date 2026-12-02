@@ -8,7 +8,7 @@ from fleet.grid import Cell, Grid
 
 
 def manhattan(a: Cell, b: Cell) -> int:
-    """|Δrow| + |Δcol|. Admissible on our grid (grid search §6)."""
+    """|Δrow| + |Δcol|"""
     return abs(a[0] - b[0]) + abs(a[1] - b[1])
 
 
@@ -28,7 +28,6 @@ def astar(
         heuristic: Callable[[Cell, Cell], int] = manhattan,
 ) -> tuple[list[Cell], float] | None:
     """ Chepest path from start to goal. 
-    
     Returns (path,cost), with path including both start and goal,
     or None if the goal cannot be reached.
     start == goal returns ([start], 0.0).
